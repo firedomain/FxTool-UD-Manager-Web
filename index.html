@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxTool Manager</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif}
+header{padding:20px;background:#151515;border-bottom:1px solid #ff6900}
+h1{margin:0;color:#ff6900;font-size:24px}
+header p{color:#999;margin:6px 0 0}
+main{padding:16px;max-width:850px;margin:auto}
+.panel{background:#171717;border:1px solid #292929;border-radius:12px;padding:16px;margin:14px 0}
+h2{font-size:18px;margin:0 0 14px}
+input,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;font-size:15px}
+input{background:#0d0d0d;color:white;border:1px solid #444}
+button{background:#ff6900;color:#111;font-weight:bold;border:0}
+button:active{opacity:.8}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+nav button{width:auto;flex:1;min-width:90px}
+.hidden{display:none}
+.muted{color:#999;font-size:13px}
+.item{padding:12px 0;border-bottom:1px solid #333}
+#message{color:#ff9b50;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+<h1>FxTool Manager</h1>
+<p>Online User & Device Management</p>
+</header>
+
+<main>
+<section id="login" class="panel">
+<h2>Admin Login</h2>
+<input id="secret" type="password" placeholder="Admin secret">
+<button onclick="login()">LOGIN</button>
+<p id="loginMsg" class="muted"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<nav>
+<button onclick="showTab('overview')">Dashboard</button>
+<button onclick="showTab('users')">Users</button>
+<button onclick="showTab('devices')">Devices</button>
+<button onclick="showTab('announcements')">Announcements</button>
+</nav>
+
+<div id="overview" class="panel">
+<h2>Dashboard Overview</h2>
+<div id="stats">Loading...</div>
+</div>
+
+<div id="users" class="panel hidden">
+<h2>Registered Users</h2>
+<div id="userList">Loading...</div>
+</div>
+
+<div id="devices" class="panel hidden">
+<h2>Registered Devices</h2>
+<div id="deviceList">Loading...</div>
+</div>
+
+<div id="announcements" class="panel hidden">
+<h2>Create Announcement</h2>
+<input id="annTitle" placeholder="Announcement title">
+<input id="annMessage" placeholder="Announcement message">
+<button onclick="createAnnouncement()">PUBLISH</button>
+<div id="annList"></div>
+</div>
+
+<p id="message"></p>
+<button onclick="logout()">LOGOUT</button>
+</section>
+</main>
+
+<script>
+const API="https://fxtool-user-device-manager.purnimabegum1993-f5f.workers.dev";
+
+async function request(path,method="GET",data=null){
+  const options={
+    method,
+    credentials:"include",
+    headers:{"Content-Type":"application/json"}
+  };
+  if(data) options.body=JSON.stringify(data);
+  const res=await fetch(API+path,options);
+  const result=await res.json();
+  if(!res.ok) throw Error(result.error||"Request failed");
+  return result;
+}
+
+async function login(){
+  const msg=document.getElementById("loginMsg");
+  msg.textContent="Logging in...";
+  try{
+    await request("/api/admin/login","POST",{
+      secret:document.getElementById("secret").value
+    });
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    loadOverview();
+  }catch(e){msg.textContent=e.message}
+}
+
+function showTab(id){
+  ["overview","users","devices","announcements"].forEach(x=>{
+    document.getElementById(x).classList.toggle("hidden",x!==id);
+  });
+  if(id==="overview")loadOverview();
+  if(id==="users")loadUsers();
+  if(id==="devices")loadDevices();
+  if(id==="announcements")loadAnnouncements();
+}
+
+async function loadOverview(){
+  try{
+    const d=await request("/api/admin/overview");
+    document.getElementById("stats").textContent=JSON.stringify(d,null,2);
+  }catch(e){showError(e)}
+}
+
+async function loadUsers(){
+  try{
+    const d=await request("/api/admin/users");
+    document.getElementById("userList").textContent=JSON.stringify(d,null,2);
+  }catch(e){showError(e)}
+}
+
+async function loadDevices(){
+  try{
+    const d=await request("/api/admin/devices");
+    document.getElementById("deviceList").textContent=JSON.stringify(d,null,2);
+  }catch(e){showError(e)}
+}
+
+async function createAnnouncement(){
+  try{
+    await request("/api/admin/announcements","POST",{
+      title:document.getElementById("annTitle").value,
+      message:document.getElementById("annMessage").value,
+      target_type:"all"
+    });
+    document.getElementById("annTitle").value="";
+    document.getElementById("annMessage").value="";
+    loadAnnouncements();
+    showMessage("Announcement published.");
+  }catch(e){showError(e)}
+}
+
+async function loadAnnouncements(){
+  try{
+    const d=await request("/api/admin/announcements");
+    document.getElementById("annList").textContent=JSON.stringify(d,null,2);
+  }catch(e){showError(e)}
+}
+
+async function logout(){
+  try{await request("/api/admin/logout","POST")}catch(e){}
+  location.reload();
+}
+
+function showError(e){
+  document.getElementById("message").textContent="Error: "+e.message;
+}
+function showMessage(s){
+  document.getElementById("message").textContent=s;
+}
+</script>
+</body>
+</html>
