@@ -7,532 +7,392 @@
 <title>FxTool Manager</title>
 <style>
 :root {
-  --bg:#090909;
-  --panel:#151515;
-  --panel2:#202020;
-  --orange:#ff7518;
-  --text:#f5f5f5;
-  --muted:#999;
-  --red:#ff4545;
-  --green:#39d98a;
+--bg:#090909;--panel:#151515;--orange:#ff7518;
+--text:#f5f5f5;--muted:#999;--red:#ff4545;--green:#39d98a;
 }
-* { box-sizing:border-box }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header {
-  padding:20px;
-  background:#111;
-  border-bottom:1px solid #292929;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-header h2 { margin:0;color:var(--orange) }
-.container { max-width:1100px;margin:auto;padding:20px }
-.panel {
-  background:var(--panel);
-  border:1px solid #292929;
-  border-radius:12px;
-  padding:18px;
-  margin-bottom:16px;
-}
-input,select,textarea {
-  width:100%;
-  padding:13px;
-  background:#090909;
-  color:white;
-  border:1px solid #333;
-  border-radius:8px;
-  margin:7px 0;
-}
-textarea { min-height:100px;resize:vertical }
-button {
-  background:var(--orange);
-  color:#111;
-  border:0;
-  padding:11px 16px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
-  margin:4px;
-}
-button.secondary { background:#333;color:white }
-button.danger { background:#a92727;color:white }
-button:disabled { opacity:.5;cursor:not-allowed }
-.tabs {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-bottom:18px;
-}
-.tabs button { background:#252525;color:white }
-.tabs button.active { background:var(--orange);color:black }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:12px;
-}
-.stat {
-  background:#1d1d1d;
-  padding:18px;
-  border-radius:10px;
-  border-left:3px solid var(--orange);
-}
-.stat strong {
-  display:block;
-  font-size:27px;
-  margin-top:8px;
-}
-.muted { color:var(--muted);font-size:13px }
-.hidden { display:none!important }
-.item {
-  background:#202020;
-  border-radius:9px;
-  padding:14px;
-  margin:10px 0;
-  overflow-wrap:anywhere;
-}
-.item h3 { margin:0 0 8px;color:var(--orange) }
-.status-active { color:var(--green) }
-.status-blocked { color:var(--red) }
-#message { margin:12px 0;white-space:pre-wrap }
-#login { max-width:420px;margin:70px auto }
-@media(max-width:500px) {
-  header { flex-direction:column;align-items:flex-start }
-  .container { padding:12px }
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px;background:#111;border-bottom:1px solid #292929;display:flex;justify-content:space-between;gap:10px}
+header h2{margin:0;color:var(--orange)}
+.container{max-width:1100px;margin:auto;padding:20px}
+.panel{background:var(--panel);border:1px solid #292929;border-radius:12px;padding:18px;margin-bottom:16px}
+input,select,textarea{width:100%;padding:13px;background:#090909;color:white;border:1px solid #333;border-radius:8px;margin:7px 0}
+textarea{min-height:100px}
+button{background:var(--orange);color:#111;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
+button.secondary{background:#333;color:white}
+button.danger{background:#a92727;color:white}
+button:disabled{opacity:.5}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{background:#252525;color:white}
+.tabs button.active{background:var(--orange);color:black}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#1d1d1d;padding:18px;border-radius:10px;border-left:3px solid var(--orange)}
+.stat strong{display:block;font-size:27px;margin-top:8px}
+.muted{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.item{background:#202020;border-radius:9px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+.item h3{margin:0 0 8px;color:var(--orange)}
+#message{margin:12px 0;white-space:pre-wrap}
+#login{max-width:420px;margin:70px auto}
+@media(max-width:500px){header{flex-direction:column}.container{padding:12px}}
 </style>
 </head>
 <body>
-
 <header>
-  <h2>🔥 FxTool Manager</h2>
-  <span class="muted">User & Device Management</span>
+<h2>🔥 FxTool Manager</h2>
+<span class="muted">User & Device Management</span>
 </header>
 
 <div class="container">
-
 <section id="login" class="panel">
-  <h2>Admin Login</h2>
-  <p class="muted">Enter your administrator key.</p>
-  <input id="adminKey" type="password" placeholder="Admin key">
-  <button id="loginBtn" onclick="login()">LOGIN</button>
-  <div id="loginMessage" class="muted"></div>
+<h2>Admin Login</h2>
+<p class="muted">Enter your administrator key.</p>
+<input id="adminKey" type="password" placeholder="Admin key">
+<button id="loginBtn" onclick="login()">LOGIN</button>
+<div id="loginMessage" class="muted"></div>
 </section>
 
 <section id="dashboard" class="hidden">
+<div class="tabs">
+<button class="active" onclick="showTab('overview',this)">Dashboard</button>
+<button onclick="showTab('users',this)">Users</button>
+<button onclick="showTab('devices',this)">Devices</button>
+<button onclick="showTab('announcements',this)">Announcements</button>
+<button onclick="showTab('updates',this)">Update Manager</button>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
 
-  <div class="tabs">
-    <button class="active" onclick="showTab('overview',this)">Dashboard</button>
-    <button onclick="showTab('users',this)">Users</button>
-    <button onclick="showTab('devices',this)">Devices</button>
-    <button onclick="showTab('announcements',this)">Announcements</button>
-    <button class="secondary" onclick="logout()">Logout</button>
-  </div>
+<div id="message"></div>
 
-  <div id="message"></div>
+<section id="overview" class="tab">
+<h2>Dashboard Overview</h2>
+<div class="grid">
+<div class="stat">Total Users<strong id="totalUsers">-</strong></div>
+<div class="stat">Total Devices<strong id="totalDevices">-</strong></div>
+<div class="stat">Normal Installs<strong id="normalInstalls">-</strong></div>
+<div class="stat">Premium Installs<strong id="premiumInstalls">-</strong></div>
+<div class="stat">Blocked Users<strong id="blockedUsers">-</strong></div>
+<div class="stat">Blocked Devices<strong id="blockedDevices">-</strong></div>
+</div>
+<button onclick="loadOverview()">REFRESH</button>
+</section>
 
-  <section id="overview" class="tab">
-    <h2>Dashboard Overview</h2>
-    <div class="grid">
-      <div class="stat">Total Users<strong id="totalUsers">-</strong></div>
-      <div class="stat">Total Devices<strong id="totalDevices">-</strong></div>
-      <div class="stat">Normal Installs<strong id="normalInstalls">-</strong></div>
-      <div class="stat">Premium Installs<strong id="premiumInstalls">-</strong></div>
-      <div class="stat">Blocked Users<strong id="blockedUsers">-</strong></div>
-      <div class="stat">Blocked Devices<strong id="blockedDevices">-</strong></div>
-    </div>
-    <button onclick="loadOverview()">REFRESH</button>
-  </section>
+<section id="users" class="tab hidden">
+<h2>Registered Users</h2>
+<button onclick="loadUsers()">REFRESH USERS</button>
+<div id="userList"></div>
+</section>
 
-  <section id="users" class="tab hidden">
-    <h2>Registered Users</h2>
-    <button onclick="loadUsers()">REFRESH USERS</button>
-    <div id="userList"></div>
-  </section>
+<section id="devices" class="tab hidden">
+<h2>Registered Devices</h2>
+<button onclick="loadDevices()">REFRESH DEVICES</button>
+<div id="deviceList"></div>
+</section>
 
-  <section id="devices" class="tab hidden">
-    <h2>Registered Devices</h2>
-    <button onclick="loadDevices()">REFRESH DEVICES</button>
-    <div id="deviceList"></div>
-  </section>
+<section id="announcements" class="tab hidden">
+<h2>Publish Announcement</h2>
+<div class="panel">
+<input id="announcementTitle" placeholder="Announcement title">
+<textarea id="announcementMessage" placeholder="Announcement message"></textarea>
+<select id="targetType" onchange="updateTargetFields()">
+<option value="all">All users</option>
+<option value="user">Specific user</option>
+<option value="device">Specific device</option>
+<option value="app">App edition</option>
+</select>
+<input id="targetUser" class="hidden" placeholder="User ID">
+<input id="targetDevice" class="hidden" placeholder="Device ID">
+<select id="targetApp" class="hidden">
+<option value="normal">Normal FxTool</option>
+<option value="premium">Premium FxTool</option>
+</select>
+<button onclick="publishAnnouncement()">PUBLISH</button>
+</div>
+<h2>Published Announcements</h2>
+<button onclick="loadAnnouncements()">REFRESH</button>
+<div id="announcementList"></div>
+</section>
 
-  <section id="announcements" class="tab hidden">
-    <h2>Publish Announcement</h2>
-
-    <div class="panel">
-      <input id="announcementTitle" placeholder="Announcement title">
-      <textarea id="announcementMessage" placeholder="Announcement message"></textarea>
-
-      <select id="targetType" onchange="updateTargetFields()">
-        <option value="all">All users</option>
-        <option value="user">Specific user</option>
-        <option value="device">Specific device</option>
-        <option value="app">App edition</option>
-      </select>
-
-      <input id="targetUser" class="hidden" placeholder="User ID">
-      <input id="targetDevice" class="hidden" placeholder="Device ID">
-
-      <select id="targetApp" class="hidden">
-        <option value="normal">Normal FxTool</option>
-        <option value="premium">Premium FxTool</option>
-      </select>
-
-      <button onclick="publishAnnouncement()">PUBLISH</button>
-    </div>
-
-    <h2>Published Announcements</h2>
-    <button onclick="loadAnnouncements()">REFRESH</button>
-    <div id="announcementList"></div>
-  </section>
-
+<section id="updates" class="tab hidden">
+<h2>🔥 APK Update Manager</h2>
+<p class="muted">Publish APK release information. Host APK files through GitHub Releases.</p>
+<div class="panel">
+<h3>Publish New Release</h3>
+<select id="releaseApp">
+<option value="normal">Normal FxTool</option>
+<option value="premium">Premium FxTool</option>
+</select>
+<input id="releaseVersion" placeholder="Version name (example: 1.1.0)">
+<input id="releaseCode" type="number" placeholder="Version code (example: 2)">
+<input id="releaseUrl" type="url" placeholder="GitHub APK download URL">
+<input id="releaseHash" placeholder="SHA-256 checksum">
+<textarea id="releaseNotes" placeholder="Release notes"></textarea>
+<button onclick="publishRelease()">PUBLISH RELEASE</button>
+</div>
+<h2>Published Releases</h2>
+<button onclick="loadReleases()">REFRESH RELEASES</button>
+<div id="releaseList"></div>
+</section>
 </section>
 </div>
 
 <script>
-const API =
-"https://fxtool-user-device-manager.purnimabegum1993-f5f.workers.dev";
+const API="https://fxtool-user-device-manager.purnimabegum1993-f5f.workers.dev";
+let adminToken=sessionStorage.getItem("fx_admin_token")||"";
 
-let adminToken = sessionStorage.getItem("fx_admin_token") || "";
+function showMessage(m){document.getElementById("message").textContent=m}
 
-function showMessage(message) {
-  document.getElementById("message").textContent = message;
+async function api(path,options={}){
+const headers={
+"Content-Type":"application/json",
+"Authorization":"Bearer "+adminToken,
+...(options.headers||{})
+};
+const result=await fetch(API+path,{...options,headers});
+let data;
+try{data=await result.json()}catch{throw new Error("Invalid server response")}
+if(!result.ok||data.success===false)throw new Error(data.error||"Request failed");
+return data;
 }
 
-async function api(path, options = {}) {
-  const headers = {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer " + adminToken,
-    ...(options.headers || {})
-  };
-
-  const result = await fetch(API + path, {
-    ...options,
-    headers
-  });
-
-  let data;
-  try {
-    data = await result.json();
-  } catch {
-    throw new Error("Server returned an invalid response.");
-  }
-
-  if (!result.ok || data.success === false) {
-    throw new Error(data.error || "Request failed.");
-  }
-
-  return data;
+async function login(){
+const key=document.getElementById("adminKey").value;
+const output=document.getElementById("loginMessage");
+const button=document.getElementById("loginBtn");
+if(!key){output.textContent="Enter your admin key.";return}
+button.disabled=true;
+output.textContent="Logging in...";
+try{
+const r=await fetch(API+"/api/admin/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({admin_secret:key})
+});
+const d=await r.json();
+if(!r.ok||!d.success||!d.admin_token)throw new Error(d.error||"Login failed");
+adminToken=d.admin_token;
+sessionStorage.setItem("fx_admin_token",adminToken);
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+await loadOverview();
+output.textContent="";
+}catch(e){output.textContent=e.message}
+finally{button.disabled=false}
 }
 
-async function login() {
-  const key = document.getElementById("adminKey").value;
-  const button = document.getElementById("loginBtn");
-  const output = document.getElementById("loginMessage");
-
-  if (!key) {
-    output.textContent = "Enter your admin key.";
-    return;
-  }
-
-  button.disabled = true;
-  output.textContent = "Logging in...";
-
-  try {
-    const result = await fetch(API + "/api/admin/login", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({admin_secret:key})
-    });
-
-    const data = await result.json();
-
-    if (!result.ok || !data.success || !data.admin_token) {
-      throw new Error(data.error || "Login failed.");
-    }
-
-    adminToken = data.admin_token;
-    sessionStorage.setItem("fx_admin_token", adminToken);
-
-    document.getElementById("login").classList.add("hidden");
-    document.getElementById("dashboard").classList.remove("hidden");
-
-    await loadOverview();
-    output.textContent = "";
-  } catch(error) {
-    output.textContent = error.message === "Failed to fetch"
-      ? "Connection failed. Check Worker CORS settings."
-      : error.message;
-  } finally {
-    button.disabled = false;
-  }
+function logout(){
+sessionStorage.removeItem("fx_admin_token");
+adminToken="";
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("adminKey").value="";
 }
 
-function logout() {
-  sessionStorage.removeItem("fx_admin_token");
-  adminToken = "";
-
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("login").classList.remove("hidden");
-  document.getElementById("adminKey").value = "";
+function showTab(name,button){
+document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
+document.getElementById(name).classList.remove("hidden");
+document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+button.classList.add("active");
+if(name==="overview")loadOverview();
+if(name==="users")loadUsers();
+if(name==="devices")loadDevices();
+if(name==="announcements")loadAnnouncements();
+if(name==="updates")loadReleases();
 }
 
-function showTab(name, button) {
-  document.querySelectorAll(".tab").forEach(el =>
-    el.classList.add("hidden")
-  );
+async function loadOverview(){
+try{
+const [data,users,devices]=await Promise.all([
+api("/api/admin/overview"),
+api("/api/admin/users"),
+api("/api/admin/devices")
+]);
+const o=data.overview;
+document.getElementById("totalUsers").textContent=o.total_users;
+document.getElementById("totalDevices").textContent=o.total_devices;
+document.getElementById("normalInstalls").textContent=o.normal_installs;
+document.getElementById("premiumInstalls").textContent=o.premium_installs;
 
-  document.getElementById(name).classList.remove("hidden");
-
-  document.querySelectorAll(".tabs button").forEach(el =>
-    el.classList.remove("active")
-  );
-
-  button.classList.add("active");
-
-  if (name === "overview") loadOverview();
-  if (name === "users") loadUsers();
-  if (name === "devices") loadDevices();
-  if (name === "announcements") loadAnnouncements();
+// Calculate blocked totals from the actual returned records.
+document.getElementById("blockedUsers").textContent=
+users.users.filter(x=>x.status==="blocked").length;
+document.getElementById("blockedDevices").textContent=
+devices.devices.filter(x=>x.status==="blocked").length;
+}catch(e){showMessage(e.message)}
 }
 
-async function loadOverview() {
-  try {
-    const data = await api("/api/admin/overview");
-    const o = data.overview;
-
-    document.getElementById("totalUsers").textContent = o.total_users;
-    document.getElementById("totalDevices").textContent = o.total_devices;
-    document.getElementById("normalInstalls").textContent = o.normal_installs;
-    document.getElementById("premiumInstalls").textContent = o.premium_installs;
-    document.getElementById("blockedUsers").textContent = o.blocked_users;
-    document.getElementById("blockedDevices").textContent = o.blocked_devices;
-  } catch(error) {
-    showMessage(error.message);
-  }
+async function loadUsers(){
+const list=document.getElementById("userList");
+list.textContent="Loading users...";
+try{
+const d=await api("/api/admin/users");
+list.replaceChildren();
+d.users.forEach(u=>{
+const item=document.createElement("div");item.className="item";
+const title=document.createElement("h3");title.textContent=u.username;
+const info=document.createElement("p");
+info.textContent="ID: "+u.id+" | Devices: "+u.device_count+" | Status: "+u.status;
+const btn=document.createElement("button");
+btn.className=u.status==="blocked"?"secondary":"danger";
+btn.textContent=u.status==="blocked"?"RESTORE":"BLOCK";
+btn.onclick=()=>accessControl("user",u.id,u.status==="blocked"?"restore":"block");
+item.append(title,info,btn);list.append(item);
+});
+}catch(e){list.textContent=e.message}
 }
 
-async function loadUsers() {
-  const list = document.getElementById("userList");
-  list.textContent = "Loading users...";
-
-  try {
-    const data = await api("/api/admin/users");
-    list.replaceChildren();
-
-    data.users.forEach(user => {
-      const item = document.createElement("div");
-      item.className = "item";
-
-      const title = document.createElement("h3");
-      title.textContent = user.username;
-
-      const info = document.createElement("p");
-      info.textContent =
-        "ID: " + user.id +
-        " | Devices: " + user.device_count +
-        " | Status: " + user.status;
-
-      const button = document.createElement("button");
-      button.className = user.status === "blocked" ? "secondary" : "danger";
-      button.textContent = user.status === "blocked" ? "RESTORE" : "BLOCK";
-
-      button.onclick = () => accessControl(
-        "user",
-        user.id,
-        user.status === "blocked" ? "restore" : "block"
-      );
-
-      item.append(title, info, button);
-      list.append(item);
-    });
-  } catch(error) {
-    list.textContent = error.message;
-  }
+async function loadDevices(){
+const list=document.getElementById("deviceList");
+list.textContent="Loading devices...";
+try{
+const d=await api("/api/admin/devices");
+list.replaceChildren();
+d.devices.forEach(x=>{
+const item=document.createElement("div");item.className="item";
+const title=document.createElement("h3");
+title.textContent=x.device_name||"Android device";
+const info=document.createElement("p");
+info.textContent="User: "+x.username+" | Model: "+(x.device_model||"Unknown")+
+" | Android: "+(x.android_version||"Unknown")+
+" | Apps: "+(x.app_types||"Unknown")+" | Status: "+x.status;
+const btn=document.createElement("button");
+btn.className=x.status==="blocked"?"secondary":"danger";
+btn.textContent=x.status==="blocked"?"RESTORE":"BLOCK";
+btn.onclick=()=>accessControl("device",x.id,x.status==="blocked"?"restore":"block");
+item.append(title,info,btn);list.append(item);
+});
+}catch(e){list.textContent=e.message}
 }
 
-async function loadDevices() {
-  const list = document.getElementById("deviceList");
-  list.textContent = "Loading devices...";
-
-  try {
-    const data = await api("/api/admin/devices");
-    list.replaceChildren();
-
-    data.devices.forEach(device => {
-      const item = document.createElement("div");
-      item.className = "item";
-
-      const title = document.createElement("h3");
-      title.textContent = device.device_name || "Android device";
-
-      const info = document.createElement("p");
-      info.textContent =
-        "User: " + device.username +
-        " | Model: " + (device.device_model || "Unknown") +
-        " | Android: " + (device.android_version || "Unknown") +
-        " | Apps: " + (device.app_types || "Unknown") +
-        " | Status: " + device.status +
-        " | Last seen: " + (device.last_seen || "Unknown");
-
-      const button = document.createElement("button");
-      button.className = device.status === "blocked" ? "secondary" : "danger";
-      button.textContent = device.status === "blocked" ? "RESTORE" : "BLOCK";
-
-      button.onclick = () => accessControl(
-        "device",
-        device.id,
-        device.status === "blocked" ? "restore" : "block"
-      );
-
-      item.append(title, info, button);
-      list.append(item);
-    });
-  } catch(error) {
-    list.textContent = error.message;
-  }
+async function accessControl(type,id,action){
+if(!confirm(action.toUpperCase()+" this "+type+"?"))return;
+try{
+await api("/api/admin/access",{
+method:"POST",body:JSON.stringify({type,id,action})
+});
+showMessage(type+" "+action+" successful.");
+await Promise.all([loadOverview(),type==="user"?loadUsers():loadDevices()]);
+}catch(e){showMessage(e.message)}
 }
 
-async function accessControl(type, id, action) {
-  if (!confirm(action.toUpperCase() + " this " + type + "?")) return;
-
-  try {
-    await api("/api/admin/access", {
-      method:"POST",
-      body:JSON.stringify({type,id,action})
-    });
-
-    showMessage(type + " " + action + " successful.");
-
-    if (type === "user") loadUsers();
-    else loadDevices();
-
-    await loadOverview();
-  } catch(error) {
-    showMessage(error.message);
-  }
+function updateTargetFields(){
+const t=document.getElementById("targetType").value;
+document.getElementById("targetUser").classList.toggle("hidden",t!=="user");
+document.getElementById("targetDevice").classList.toggle("hidden",t!=="device");
+document.getElementById("targetApp").classList.toggle("hidden",t!=="app");
 }
 
-function updateTargetFields() {
-  const type = document.getElementById("targetType").value;
-
-  document.getElementById("targetUser").classList.toggle("hidden", type !== "user");
-  document.getElementById("targetDevice").classList.toggle("hidden", type !== "device");
-  document.getElementById("targetApp").classList.toggle("hidden", type !== "app");
+async function publishAnnouncement(){
+const title=document.getElementById("announcementTitle").value.trim();
+const message=document.getElementById("announcementMessage").value.trim();
+const type=document.getElementById("targetType").value;
+if(!title||!message){showMessage("Enter title and message.");return}
+const body={
+title,message,target_type:type,
+target_user_id:type==="user"?document.getElementById("targetUser").value.trim():null,
+target_device_id:type==="device"?document.getElementById("targetDevice").value.trim():null,
+app_type:type==="app"?document.getElementById("targetApp").value:null
+};
+try{
+await api("/api/admin/announcements",{method:"POST",body:JSON.stringify(body)});
+showMessage("Announcement published!");
+document.getElementById("announcementTitle").value="";
+document.getElementById("announcementMessage").value="";
+await loadAnnouncements();
+}catch(e){showMessage(e.message)}
 }
 
-async function publishAnnouncement() {
-  const title = document.getElementById("announcementTitle").value.trim();
-  const message = document.getElementById("announcementMessage").value.trim();
-  const type = document.getElementById("targetType").value;
-
-  if (!title || !message) {
-    showMessage("Enter announcement title and message.");
-    return;
-  }
-
-  const body = {
-    title,
-    message,
-    target_type:type,
-    target_user_id:type === "user"
-      ? document.getElementById("targetUser").value.trim()
-      : null,
-    target_device_id:type === "device"
-      ? document.getElementById("targetDevice").value.trim()
-      : null,
-    app_type:type === "app"
-      ? document.getElementById("targetApp").value
-      : null
-  };
-
-  try {
-    await api("/api/admin/announcements", {
-      method:"POST",
-      body:JSON.stringify(body)
-    });
-
-    showMessage("Announcement published!");
-
-    document.getElementById("announcementTitle").value = "";
-    document.getElementById("announcementMessage").value = "";
-
-    await loadAnnouncements();
-  } catch(error) {
-    showMessage(error.message);
-  }
+async function loadAnnouncements(){
+const list=document.getElementById("announcementList");
+list.textContent="Loading announcements...";
+try{
+const d=await api("/api/admin/announcements");
+list.replaceChildren();
+d.announcements.forEach(a=>{
+const item=document.createElement("div");item.className="item";
+const title=document.createElement("h3");title.textContent=a.title;
+const msg=document.createElement("p");msg.textContent=a.message;
+const info=document.createElement("p");info.className="muted";
+info.textContent="Target: "+a.target_type+" | Active: "+a.active;
+const btn=document.createElement("button");btn.className="danger";btn.textContent="DELETE";
+btn.onclick=async()=>{
+if(!confirm("Delete this announcement?"))return;
+try{
+await api("/api/admin/announcements/"+encodeURIComponent(a.id),{method:"DELETE"});
+await loadAnnouncements();showMessage("Announcement deleted.");
+}catch(e){showMessage(e.message)}
+};
+item.append(title,msg,info,btn);list.append(item);
+});
+}catch(e){list.textContent=e.message}
 }
 
-async function loadAnnouncements() {
-  const list = document.getElementById("announcementList");
-  list.textContent = "Loading announcements...";
-
-  try {
-    const data = await api("/api/admin/announcements");
-    list.replaceChildren();
-
-    data.announcements.forEach(a => {
-      const item = document.createElement("div");
-      item.className = "item";
-
-      const title = document.createElement("h3");
-      title.textContent = a.title;
-
-      const message = document.createElement("p");
-      message.textContent = a.message;
-
-      const info = document.createElement("p");
-      info.className = "muted";
-      info.textContent =
-        "Target: " + a.target_type +
-        " | Active: " + a.active;
-
-      const button = document.createElement("button");
-      button.className = "danger";
-      button.textContent = "DELETE";
-
-      button.onclick = async () => {
-        if (!confirm("Delete this announcement?")) return;
-
-        try {
-          await api(
-            "/api/admin/announcements/" + encodeURIComponent(a.id),
-            {method:"DELETE"}
-          );
-          await loadAnnouncements();
-          showMessage("Announcement deleted.");
-        } catch(error) {
-          showMessage(error.message);
-        }
-      };
-
-      item.append(title,message,info,button);
-      list.append(item);
-    });
-  } catch(error) {
-    list.textContent = error.message;
-  }
+// APK RELEASE MANAGER
+async function loadReleases(){
+const list=document.getElementById("releaseList");
+list.textContent="Loading releases...";
+try{
+const d=await api("/api/admin/releases");
+list.replaceChildren();
+if(!d.releases||!d.releases.length){
+list.textContent="No releases found.";return;
+}
+d.releases.forEach(r=>{
+const item=document.createElement("div");item.className="item";
+const title=document.createElement("h3");
+title.textContent=r.app_type.toUpperCase()+" — "+r.version_name;
+const info=document.createElement("p");
+info.textContent="Version code: "+r.version_code+" | Active: "+r.active;
+const notes=document.createElement("p");notes.textContent=r.release_notes||"No release notes";
+const link=document.createElement("a");
+link.href=r.apk_url;link.textContent="Open APK download";
+link.target="_blank";link.style.color="#ff7518";
+item.append(title,info,notes,link);list.append(item);
+});
+}catch(e){list.textContent=e.message}
 }
 
-async function restoreSession() {
-  if (!adminToken) return;
+async function publishRelease(){
+const app_type=document.getElementById("releaseApp").value;
+const version_name=document.getElementById("releaseVersion").value.trim();
+const version_code=Number(document.getElementById("releaseCode").value);
+const apk_url=document.getElementById("releaseUrl").value.trim();
+const sha256=document.getElementById("releaseHash").value.trim();
+const release_notes=document.getElementById("releaseNotes").value.trim();
 
-  try {
-    await loadOverview();
-
-    document.getElementById("login").classList.add("hidden");
-    document.getElementById("dashboard").classList.remove("hidden");
-  } catch {
-    logout();
-  }
+if(!version_name||!Number.isInteger(version_code)||version_code<1||
+!apk_url||!/^[a-fA-F0-9]{64}$/.test(sha256)){
+showMessage("Enter a version, positive version code, APK URL and valid 64-character SHA-256.");
+return;
+}
+if(!apk_url.startsWith("https://github.com/firedomain/FxTool-Releases/releases/download/")){
+showMessage("Use an APK download URL from your FxTool-Releases repository.");
+return;
+}
+try{
+await api("/api/admin/releases",{
+method:"POST",
+body:JSON.stringify({app_type,version_name,version_code,apk_url,sha256,release_notes})
+});
+showMessage("Release published successfully!");
+document.getElementById("releaseVersion").value="";
+document.getElementById("releaseCode").value="";
+document.getElementById("releaseUrl").value="";
+document.getElementById("releaseHash").value="";
+document.getElementById("releaseNotes").value="";
+await loadReleases();
+}catch(e){showMessage(e.message)}
 }
 
+async function restoreSession(){
+if(!adminToken)return;
+try{
+await api("/api/admin/overview");
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+await loadOverview();
+}catch{logout()}
+}
 restoreSession();
 </script>
 </body>
